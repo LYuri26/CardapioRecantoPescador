@@ -3,16 +3,8 @@
    ==================================================== */
 
 // CONFIGURAÇÕES GLOBAIS COMPARTILHADAS (Window Scope)
-window.WHATSAPP_NUMBER = "5500000000000"; // INSIRA O NÚMERO REAL COM DDD
+window.WHATSAPP_NUMBER = "553484012368"; // NÚMERO ATUALIZADO
 window.MAX_QTY_PER_ITEM = 10; // Trava máxima de quantidade por produto
-
-// FORMATADOR MONETÁRIO GLOBAL (R$)
-window.formatMoney = function (value) {
-  return (value || 0).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
-};
 
 document.addEventListener("DOMContentLoaded", function () {
   // 1. Fechar menu mobile automaticamente ao clicar em um link
