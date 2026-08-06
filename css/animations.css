@@ -1,0 +1,67 @@
+/* ====================================================
+   RECANTO PESCADOR - ANIMAÇÕES E INTERAÇÕES
+   ==================================================== */
+
+.hover-grow {
+  transition:
+    transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.25s ease;
+}
+
+.hover-grow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Pulsar do Botão do WhatsApp */
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: pulseWave 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseWave {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Pulse Badge Novidade */
+.badge-pulse {
+  animation: badgePulse 1.6s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes badgePulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+  }
+}
+
+/* Fade-in nas Seções */
+.fade-in-section {
+  animation: fadeIn 0.45s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

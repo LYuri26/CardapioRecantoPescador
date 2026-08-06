@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Recanto Pescador - Cardápio Interativo & Pesque Pague</title>
+    <meta name="description"
+        content="Cardápio oficial do Restaurante e Pesque Pague Recanto Pescador. Porções fartas, À La Carte, chopp gelado e comanda virtual via WhatsApp.">
+    <meta name="theme-color" content="#1b4332">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body class="rustic-body">
+
+    <!-- Navbar Topo -->
+    <nav class="navbar navbar-expand-lg navbar-dark rustic-navbar fixed-top shadow">
+        <div class="container px-3 px-sm-4">
+            <a class="navbar-brand d-flex align-items-center" href="#inicio" aria-label="Recanto Pescador Início">
+                <i class="fa-solid fa-fish-fins text-warning me-2 fs-3"></i>
+                <div>
+                    <span class="fw-bold fs-5 d-block text-white logo-title">Recanto Pescador</span>
+                    <small class="text-warning fs-7 d-none d-sm-block">Restaurante & Pesque Pague</small>
+                </div>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <!-- Botão Carrinho na Navbar (Mobile) -->
+                <button
+                    class="btn btn-warning btn-sm fw-bold rounded-pill d-lg-none d-flex align-items-center px-2.5 py-1.5 open-cart-btn position-relative"
+                    type="button">
+                    <i class="fa-solid fa-cart-shopping me-1"></i>
+                    <span class="cart-badge-count badge bg-danger text-white rounded-circle ms-1">0</span>
+                </button>
+
+                <button class="navbar-toggler border-0 shadow-none p-2" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-lg-center gap-1 gap-lg-2 pt-3 pt-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#porcoes">Porções</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#alacarte">À La Carte</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bebidas">Bebidas & Chopp</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pesca">Pesca Esportiva</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button
+                            class="btn btn-warning btn-sm text-dark fw-bold px-3 py-2 rounded-pill shadow-sm nav-wsp-btn open-cart-btn d-inline-flex align-items-center justify-content-center"
+                            type="button">
+                            <i class="fa-solid fa-receipt me-2 fs-6"></i> Ver Minha Comanda
+                            <span class="cart-badge-count badge bg-danger text-white rounded-circle ms-2">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Banner -->
+    <header id="inicio" class="rustic-hero text-white text-center d-flex align-items-center justify-content-center">
+        <div class="container position-relative z-2 py-4 py-md-5 px-3">
+            <span class="rustic-badge mb-3 mx-auto">Sabor, Lazer e Bons Momentos</span>
+            <h1 class="display-5 display-md-3 fw-bold mb-2 title-font text-uppercase shimmer-text">RECANTO PESCADOR</h1>
+            <p class="fs-6 fs-md-5 text-warning fw-semibold mb-3">CARDÁPIO DIGITAL & PESQUE PAGUE</p>
+            <p class="lead mb-4 mx-auto text-light hero-desc fs-6 fs-md-5">Monte seu pedido online com facilidade,
+                confira as porções e envie direto para a cozinha!</p>
+            <div class="d-flex justify-content-center gap-2 gap-sm-3 flex-wrap">
+                <a href="#porcoes"
+                    class="btn btn-warning btn-lg text-dark fw-bold px-4 py-2.5 rounded-pill shadow hover-grow text-nowrap">
+                    <i class="fa-solid fa-utensils me-2"></i> Abrir Cardápio
+                </a>
+                <a href="#pesca" class="btn btn-outline-light btn-lg px-4 py-2.5 rounded-pill hover-grow text-nowrap">
+                    <i class="fa-solid fa-fish me-2"></i> Pesca Esportiva
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Busca e Filtros Sticky -->
+    <section class="rustic-search-bar py-2.5 py-md-3 sticky-top shadow-sm">
+        <div class="container px-3 px-sm-4">
+            <div class="row align-items-center g-2">
+                <div class="col-12 col-lg-6">
+                    <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white">
+                        <span class="input-group-text bg-white border-0 text-success ps-3 pe-2"><i
+                                class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="searchInput" class="form-control border-0 shadow-none py-2 fs-6"
+                            placeholder="Buscar porção, peixe, cerveja, chopp..." aria-label="Buscar item no cardápio">
+                        <button class="btn bg-white border-0 text-muted px-3" type="button" id="clearSearchBtn"
+                            style="display: none;" aria-label="Limpar busca">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="d-flex gap-1.5 gap-md-2 overflow-x-auto pb-1 pb-lg-0 filter-scroll" role="group"
+                        aria-label="Filtro rápido de categorias">
+                        <button type="button" class="btn filter-btn active rounded-pill px-3 py-1.5 text-nowrap"
+                            data-filter="all"><i class="fa-solid fa-list me-1"></i> Todos</button>
+                        <button type="button" class="btn filter-btn rounded-pill px-3 py-1.5 text-nowrap"
+                            data-filter="porcoes"><i class="fa-solid fa-drumstick-bite me-1"></i> Porções</button>
+                        <button type="button" class="btn filter-btn rounded-pill px-3 py-1.5 text-nowrap"
+                            data-filter="alacarte"><i class="fa-solid fa-utensils me-1"></i> À La Carte</button>
+                        <button type="button" class="btn filter-btn rounded-pill px-3 py-1.5 text-nowrap"
+                            data-filter="bebidas"><i class="fa-solid fa-beer-mug-empty me-1"></i> Bebidas</button>
+                        <button type="button" class="btn filter-btn rounded-pill px-3 py-1.5 text-nowrap"
+                            data-filter="pesca"><i class="fa-solid fa-fish me-1"></i> Pesca</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container my-4 my-md-5 px-3 px-sm-4 mb-5 pb-5">
+
+        <!-- Mensagem de busca sem resultados -->
+        <div id="noResultsMsg" class="alert alert-warning text-center rounded-4 shadow-sm py-4 my-4"
+            style="display: none;">
+            <i class="fa-solid fa-face-frown fs-2 mb-2 text-warning"></i>
+            <h5 class="fw-bold">Nenhum item encontrado</h5>
+            <p class="text-muted mb-0">Tente buscar por termos como "tilápia", "picanha", "chopp" ou "frango".</p>
+        </div>
+
+        <!-- SEÇÃO 1: PORÇÕES -->
+        <section id="porcoes"
+            class="mb-4 mb-md-5 menu-section rustic-card-section p-3 p-sm-4 rounded-4 shadow-sm fade-in-section"
+            data-category="porcoes">
+            <div class="text-center mb-4">
+                <span class="rustic-subtitle-badge d-block mb-1">FARTURA E SABOR PARA SUA MESA</span>
+                <div class="d-flex justify-content-center gap-2 gap-sm-3 mt-2">
+                    <span class="badge bg-success fs-6 px-3 py-2 shadow-sm"><i
+                            class="fa-solid fa-weight-hanging me-1"></i> 500 g</span>
+                    <span class="badge bg-success fs-6 px-3 py-2 shadow-sm"><i
+                            class="fa-solid fa-weight-hanging me-1"></i> 800 g</span>
+                </div>
+                <h2 class="title-font text-dark-green mt-3 fw-bold fs-3 fs-md-2">1. CARDÁPIO DE PORÇÕES</h2>
+                <div class="section-divider mx-auto"></div>
+            </div>
+
+            <!-- Porções de Peixe -->
+            <h4 class="text-success fw-bold border-bottom pb-2 mb-3 fs-5 fs-md-4 d-flex align-items-center">
+                <i class="fa-solid fa-fish me-2 text-success"></i>Porções de Peixe
+            </h4>
+            <div class="row g-3 g-md-4 mb-4">
+                <div class="col-12 col-md-6 menu-item" id="item-tilapia" data-name="tilápia peixe filé crocante porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <div>
+                                    <span class="badge bg-danger text-white mb-1"><i class="fa-solid fa-star me-1"></i>
+                                        MAIS PEDIDO</span>
+                                    <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Tilápia Crocante</h5>
+                                </div>
+                                <span class="price-tag badge bg-dark text-warning fs-6">A partir de R$ 58,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Filé de tilápia empanado, sequinho, crocante e temperado na
+                                medida certa.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Porção de Tilápia" data-p500="58.00" data-p800="85.00" data-type="portion"
+                            type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar ao Pedido
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-lambari"
+                    data-name="lambari peixe frito crocante porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Lambari Frito</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">A partir de R$ 48,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Lambari fresquinho frito bem crocante. Perfeito para
+                                acompanhar um chopp gelado.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Porção de Lambari" data-p500="48.00" data-p800="72.00" data-type="portion"
+                            type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar ao Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Porções de Carnes -->
+            <h4 class="text-success fw-bold border-bottom pb-2 mt-4 mb-3 fs-5 fs-md-4 d-flex align-items-center">
+                <i class="fa-solid fa-drumstick-bite me-2 text-success"></i>Porções de Carnes
+            </h4>
+            <div class="row g-3 g-md-4 mb-4">
+                <div class="col-12 col-md-6 menu-item" id="item-alcatra"
+                    data-name="alcatra acebolada com mandioca carne porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Alcatra Acebolada c/ Mandioca</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">A partir de R$ 68,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Suculentos cubos de alcatra com cebola dourada e mandioca
+                                cozida e frita.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Alcatra Acebolada c/ Mandioca" data-p500="68.00" data-p800="98.00"
+                            data-type="portion" type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar ao Pedido
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-tambaqui-porcao"
+                    data-name="costelinha de tambaqui peixe carne porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Costelinha de Tambaqui</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">A partir de R$ 62,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Costelinha de tambaqui temperada e frita até ficar bem
+                                dourada.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Costelinha de Tambaqui (Porção)" data-p500="62.00" data-p800="89.00"
+                            data-type="portion" type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar ao Pedido
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-bolinho"
+                    data-name="bolinho caipira de peixe petisco porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Bolinho Caipira de Peixe</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">A partir de R$ 42,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Tradicional receita da casa recheada com peixe fresco bem
+                                temperado.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Bolinho Caipira de Peixe" data-p500="42.00" data-p800="65.00" data-type="portion"
+                            type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar ao Pedido
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-picanha-porcao"
+                    data-name="picanha ao molho de queijo carne porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <div>
+                                    <span class="badge bg-warning text-dark mb-1"><i class="fa-solid fa-crown me-1"></i>
+                                        ESPECIAL</span>
+                                    <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Picanha ao Molho de Queijo</h5>
+                                </div>
+                                <span class="price-tag badge bg-dark text-warning fs-6">A partir de R$ 85,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Cubos de picanha nobre grelhados cobertos por molho cremoso
+                                de queijo.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Picanha ao Molho de Queijo" data-p500="85.00" data-p800="125.00"
+                            data-type="portion" type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar ao Pedido
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-frango"
+                    data-name="filé de frango acebolado frango carne porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Filé de Frango Acebolado</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">A partir de R$ 45,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Tirinhas de frango suculentas grelhadas com cebola dourada.
+                            </p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Filé de Frango Acebolado" data-p500="45.00" data-p800="68.00" data-type="portion"
+                            type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar ao Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acompanhamentos & Novidades -->
+            <h4 class="text-success fw-bold border-bottom pb-2 mt-4 mb-3 fs-5 fs-md-4 d-flex align-items-center">
+                <i class="fa-solid fa-fire me-2 text-success"></i>Acompanhamentos & Novidades
+            </h4>
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-md-4 menu-item" id="item-batata"
+                    data-name="batata simples acompanhamento porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-1 flex-wrap">
+                                <h6 class="fw-bold mb-0 fs-6 card-title">Batata Simples</h6>
+                                <span class="text-success fw-bold small">R$ 28 / R$ 42</span>
+                            </div>
+                            <p class="text-muted small mb-2">Batatas fritas crocantes.</p>
+                        </div>
+                        <button class="btn btn-outline-success btn-sm rounded-pill w-100 py-2 add-to-cart-btn"
+                            data-name="Batata Simples" data-p500="28.00" data-p800="42.00" data-type="portion"
+                            type="button">+
+                            Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 menu-item" id="item-batata-cheddar"
+                    data-name="batata especial com cheddar e bacon acompanhamento porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-1 flex-wrap">
+                                <h6 class="fw-bold mb-0 fs-6 card-title">Batata Cheddar & Bacon</h6>
+                                <span class="text-success fw-bold small">R$ 38 / R$ 56</span>
+                            </div>
+                            <p class="text-muted small mb-2">Cheddar cremoso e bacon frito.</p>
+                        </div>
+                        <button class="btn btn-outline-success btn-sm rounded-pill w-100 py-2 add-to-cart-btn"
+                            data-name="Batata Cheddar & Bacon" data-p500="38.00" data-p800="56.00" data-type="portion"
+                            type="button">+
+                            Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-4 menu-item" id="item-torresmo"
+                    data-name="torresmo com mandioca acompanhamento porção">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-1 flex-wrap">
+                                <h6 class="fw-bold mb-0 fs-6 card-title">Torresmo c/ Mandioca</h6>
+                                <span class="text-success fw-bold small">R$ 45 / R$ 68</span>
+                            </div>
+                            <p class="text-muted small mb-2">Torresmo pururuca e mandioca.</p>
+                        </div>
+                        <button class="btn btn-outline-success btn-sm rounded-pill w-100 py-2 add-to-cart-btn"
+                            data-name="Torresmo c/ Mandioca" data-p500="45.00" data-p800="68.00" data-type="portion"
+                            type="button">+
+                            Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-batata-costela"
+                    data-name="batata especial com costela novidade porção">
+                    <div
+                        class="rustic-item-card p-3 rounded-3 h-100 border-warning highlight-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-1 flex-wrap">
+                                <div>
+                                    <span class="badge bg-danger mb-1 badge-pulse"><i class="fa-solid fa-star me-1"></i>
+                                        NOVIDADE</span>
+                                    <h6 class="fw-bold mb-0 fs-6 card-title">Batata Especial c/ Costela</h6>
+                                </div>
+                                <span class="text-dark fw-bold">R$ 48 / R$ 72</span>
+                            </div>
+                            <p class="text-muted small mb-2">Batata frita com molho cremoso e generosa costela desfiada.
+                            </p>
+                        </div>
+                        <button class="btn btn-warning btn-sm text-dark fw-bold rounded-pill w-100 py-2 add-to-cart-btn"
+                            data-name="Batata Especial c/ Costela" data-p500="48.00" data-p800="72.00"
+                            data-type="portion" type="button">+ Adicionar Novidade</button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-pao-alho"
+                    data-name="pão de alho recheado com costela novidade porção">
+                    <div
+                        class="rustic-item-card p-3 rounded-3 h-100 border-warning highlight-card d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-1 flex-wrap">
+                                <div>
+                                    <span class="badge bg-danger mb-1 badge-pulse"><i class="fa-solid fa-star me-1"></i>
+                                        NOVIDADE</span>
+                                    <h6 class="fw-bold mb-0 fs-6 card-title">Pão de Alho Recheado c/ Costela</h6>
+                                </div>
+                                <span class="text-dark fw-bold">R$ 39 / R$ 58</span>
+                            </div>
+                            <p class="text-muted small mb-2">Pão de alho crocante recheado com costela ao molho
+                                especial.</p>
+                        </div>
+                        <button class="btn btn-warning btn-sm text-dark fw-bold rounded-pill w-100 py-2 add-to-cart-btn"
+                            data-name="Pão de Alho c/ Costela" data-p500="39.00" data-p800="58.00" data-type="portion"
+                            type="button">+
+                            Adicionar Novidade</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 2: À LA CARTE -->
+        <section id="alacarte"
+            class="mb-4 mb-md-5 menu-section rustic-card-section p-3 p-sm-4 rounded-4 shadow-sm fade-in-section"
+            data-category="alacarte">
+            <div class="text-center mb-4">
+                <span class="badge bg-dark fs-6 px-3 py-2 mb-2 shadow-sm text-wrap"><i
+                        class="fa-solid fa-users me-1"></i> TODOS OS PRATOS SERVEM DE 2 A 3 PESSOAS</span>
+                <h2 class="title-font text-dark-green fw-bold fs-3 fs-md-2">2. CARDÁPIO À LA CARTE</h2>
+                <div class="section-divider mx-auto"></div>
+            </div>
+
+            <h4 class="text-success fw-bold border-bottom pb-2 mb-3 fs-5 fs-md-4 d-flex align-items-center">
+                <i class="fa-solid fa-utensils me-2 text-success"></i>Pratos Principais (Serve 2-3 Pessoas)
+            </h4>
+            <div class="row g-3 g-md-4 mb-4">
+                <div class="col-12 col-md-6 menu-item" id="item-traira"
+                    data-name="traíra espalmada prato principal peixe à la carte">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Traíra Espalmada</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">R$ 115,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Tradicional traíra espalmada e frita inteira, casca dourada
+                                e crocante.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Traíra Espalmada (À La Carte)" data-price="115.00" data-type="single"
+                            type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar Prato
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-tilapia-alacarte"
+                    data-name="filé de tilápia prato principal peixe à la carte">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Filé de Tilápia À La Carte</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">R$ 105,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Filés de tilápia selecionados e temperados na casa para
+                                toda a família.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Filé de Tilápia (À La Carte)" data-price="105.00" data-type="single"
+                            type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar Prato
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-picanha-alacarte"
+                    data-name="picanha ao molho de queijo prato principal carne à la carte">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Picanha ao Molho de Queijo</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">R$ 138,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Picanha nobre grelhada em cubos farto com molho de queijo
+                                artesanal.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Picanha ao Molho de Queijo (À La Carte)" data-price="138.00" data-type="single"
+                            type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar Prato
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-camarao"
+                    data-name="camarão na manteiga prato principal fruto do mar à la carte">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Camarão na Manteiga</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">R$ 128,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Camarões selecionados salteados na manteiga com alho fresco
+                                e ervas.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Camarão na Manteiga" data-price="128.00" data-type="single" type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar Prato
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-tambaqui-alacarte"
+                    data-name="costelinha de tambaqui prato principal peixe à la carte">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Costelinha de Tambaqui</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">R$ 110,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Porção generosa de costelinha de tambaqui temperada no
+                                capricho.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Costelinha de Tambaqui (À La Carte)" data-price="110.00" data-type="single"
+                            type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar Prato
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-parmegiana"
+                    data-name="parmegiana de tilápia prato principal peixe à la carte">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1 flex-wrap">
+                                <h5 class="fw-bold mb-0 text-dark fs-5 card-title">Parmegiana de Tilápia</h5>
+                                <span class="price-tag badge bg-dark text-warning fs-6">R$ 118,00</span>
+                            </div>
+                            <p class="text-muted small mb-3">Filé de tilápia empanado, coberto com molho de tomate e
+                                bastante queijo derretido.</p>
+                        </div>
+                        <button class="btn btn-sm btn-success rounded-pill px-3 py-2.5 fw-bold add-to-cart-btn w-100"
+                            data-name="Parmegiana de Tilápia" data-price="118.00" data-type="single" type="button">
+                            <i class="fa-solid fa-plus me-1.5"></i> Adicionar Prato
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-success fw-bold border-bottom pb-2 mt-4 mb-3 fs-5 fs-md-4 d-flex align-items-center">
+                <i class="fa-solid fa-bowl-rice me-2 text-success"></i>Acompanhamentos À La Carte
+            </h4>
+            <div class="row g-2 g-sm-3">
+                <div class="col-6 col-sm-3 menu-item" id="item-arroz-branco"
+                    data-name="arroz branco acompanhamento à la carte">
+                    <div class="rustic-item-card p-2.5 p-sm-3 text-center rounded-3">
+                        <strong class="d-block fs-6 card-title">Arroz Branco</strong>
+                        <span class="text-success fw-bold small">R$ 16,00</span>
+                        <button class="btn btn-sm btn-outline-success w-100 mt-2 py-1.5 add-to-cart-btn"
+                            data-name="Arroz Branco" data-price="16.00" data-type="single" type="button">+
+                            Adicionar</button>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 menu-item" id="item-arroz-tropeiro"
+                    data-name="arroz tropeiro acompanhamento à la carte">
+                    <div class="rustic-item-card p-2.5 p-sm-3 text-center rounded-3">
+                        <strong class="d-block fs-6 card-title">Arroz Tropeiro</strong>
+                        <span class="text-success fw-bold small">R$ 24,00</span>
+                        <button class="btn btn-sm btn-outline-success w-100 mt-2 py-1.5 add-to-cart-btn"
+                            data-name="Arroz Tropeiro" data-price="24.00" data-type="single" type="button">+
+                            Adicionar</button>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 menu-item" id="item-vinagrete"
+                    data-name="vinagrete acompanhamento à la carte">
+                    <div class="rustic-item-card p-2.5 p-sm-3 text-center rounded-3">
+                        <strong class="d-block fs-6 card-title">Vinagrete Especial</strong>
+                        <span class="text-success fw-bold small">R$ 14,00</span>
+                        <button class="btn btn-sm btn-outline-success w-100 mt-2 py-1.5 add-to-cart-btn"
+                            data-name="Vinagrete Especial" data-price="14.00" data-type="single" type="button">+
+                            Adicionar</button>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 menu-item" id="item-batata-alacarte"
+                    data-name="batata frita acompanhamento à la carte">
+                    <div class="rustic-item-card p-2.5 p-sm-3 text-center rounded-3">
+                        <strong class="d-block fs-6 card-title">Batata Frita</strong>
+                        <span class="text-success fw-bold small">R$ 22,00</span>
+                        <button class="btn btn-sm btn-outline-success w-100 mt-2 py-1.5 add-to-cart-btn"
+                            data-name="Batata Frita À La Carte" data-price="22.00" data-type="single" type="button">+
+                            Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 3: CHOPP, BEBIDAS & DRINKS -->
+        <section id="bebidas"
+            class="mb-4 mb-md-5 menu-section rustic-card-section p-3 p-sm-4 rounded-4 shadow-sm fade-in-section"
+            data-category="bebidas">
+            <div class="text-center mb-4">
+                <span class="rustic-subtitle-badge d-block mb-1">BEBIDAS GELADÍSSIMAS</span>
+                <h2 class="title-font text-dark-green fw-bold mt-1 fs-3 fs-md-2">3. CHOPP, BEBIDAS & DRINKS</h2>
+                <div class="section-divider mx-auto"></div>
+            </div>
+
+            <!-- CHOPP BANNER -->
+            <div
+                class="chopp-banner card text-white rounded-4 p-3 p-sm-4 mb-4 shadow border-0 position-relative overflow-hidden">
+                <div class="row align-items-center position-relative z-2">
+                    <div class="col-12 col-md-7 text-center text-md-start">
+                        <span class="badge bg-warning text-dark fw-bold mb-2"><i
+                                class="fa-solid fa-beer-mug-empty me-1"></i> DESTAQUE DA CASA</span>
+                        <h3 class="fw-bold mb-1 fs-4 fs-md-3">Chopp Antarctica Trincando!</h3>
+                        <p class="text-light small mb-0">Tradicional, encorpado, cremoso e super refrescante.</p>
+                    </div>
+                    <div
+                        class="col-12 col-md-5 text-center text-md-end mt-3 mt-md-0 d-flex gap-2 justify-content-center justify-content-md-end flex-wrap">
+                        <button class="btn btn-light btn-sm fw-bold text-dark px-3 py-2 rounded-pill add-to-cart-btn"
+                            data-name="Chopp Antarctica 300ml" data-price="9.50" data-type="single" type="button">
+                            300ml - R$ 9,50
+                        </button>
+                        <button class="btn btn-warning btn-sm fw-bold text-dark px-3 py-2 rounded-pill add-to-cart-btn"
+                            data-name="Chopp Antarctica 500ml" data-price="14.00" data-type="single" type="button">
+                            500ml - R$ 14,00
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 g-md-4">
+                <div class="col-12 col-md-6 menu-item" id="item-cervejas-garrafa"
+                    data-name="cervejas garrafa 600ml heineken original amstel brahma skol antarctica bebida">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="fw-bold text-success mb-1 fs-5 card-title"><i
+                                    class="fa-solid fa-wine-bottle me-2 fs-4"></i>Cervejas Garrafa 600 ml</h5>
+                            <p class="text-muted small mb-2">Heineken (R$ 18), Original (R$ 16), Amstel (R$ 14),
+                                Brahma/Skol (R$ 13).</p>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-sm btn-outline-success rounded-pill px-3 py-2 add-to-cart-btn"
+                                data-name="Cerveja Heineken 600ml" data-price="18.00" data-type="single"
+                                type="button">Heineken 600ml
+                                (R$ 18)</button>
+                            <button class="btn btn-sm btn-outline-success rounded-pill px-3 py-2 add-to-cart-btn"
+                                data-name="Cerveja Original 600ml" data-price="16.00" data-type="single"
+                                type="button">Original 600ml
+                                (R$ 16)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-cervejas-especiais"
+                    data-name="long neck cerveja sem álcool sem glúten heineken 0.0 amstel 0.0 brahma 0.0">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="fw-bold text-success mb-1 fs-5 card-title"><i
+                                    class="fa-solid fa-beer-mug-empty me-2 fs-4"></i>Especiais & Sem Álcool</h5>
+                            <p class="text-muted small mb-2">Heineken 0.0, Long Necks variadas e Cerveja Sem Glúten.</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-success rounded-pill px-3 py-2 add-to-cart-btn"
+                            data-name="Cerveja Heineken 0.0 (Sem Álcool)" data-price="12.00" data-type="single"
+                            type="button">+ Pedir
+                            Heineken 0.0 (R$ 12)</button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-drinks"
+                    data-name="caipirinha limão morango cachaça drink skol beats ice">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="fw-bold text-success mb-1 fs-5 card-title"><i
+                                    class="fa-solid fa-martini-glass-citrus me-2 fs-4"></i>Caipirinhas & Drinks</h5>
+                            <p class="text-muted small mb-2">Caipirinha de Limão (R$ 22), Caipirinha de Morango (R$ 25),
+                                Skol Beats (R$ 15).</p>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-sm btn-outline-success rounded-pill px-3 py-2 add-to-cart-btn"
+                                data-name="Caipirinha de Limão" data-price="22.00" data-type="single"
+                                type="button">Limão (R$
+                                22)</button>
+                            <button class="btn btn-sm btn-outline-success rounded-pill px-3 py-2 add-to-cart-btn"
+                                data-name="Caipirinha de Morango" data-price="25.00" data-type="single"
+                                type="button">Morango (R$
+                                25)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 menu-item" id="item-nao-alcoolicas"
+                    data-name="refrigerante lata coca cola guaraná fanta sprite suco natural água mineral h2oh gatorade energético red bull monster tnt">
+                    <div class="rustic-item-card p-3 rounded-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="fw-bold text-success mb-1 fs-5 card-title"><i
+                                    class="fa-solid fa-glass-water me-2 fs-4"></i>Não Alcoólicas</h5>
+                            <p class="text-muted small mb-2">Refrigerante Lata (R$ 7), Sucos Naturais (R$ 10), Água
+                                Mineral (R$ 5), Red Bull (R$ 18).</p>
+                        </div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-sm btn-outline-success rounded-pill px-2.5 py-1.5 add-to-cart-btn"
+                                data-name="Refrigerante Lata" data-price="7.00" data-type="single" type="button">Refri
+                                Lata (R$
+                                7)</button>
+                            <button class="btn btn-sm btn-outline-success rounded-pill px-2.5 py-1.5 add-to-cart-btn"
+                                data-name="Suco Natural da Fruta" data-price="10.00" data-type="single"
+                                type="button">Suco Natural (R$
+                                10)</button>
+                            <button class="btn btn-sm btn-outline-success rounded-pill px-2.5 py-1.5 add-to-cart-btn"
+                                data-name="Água Mineral 500ml" data-price="5.00" data-type="single" type="button">Água
+                                (R$ 5)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SEÇÃO 4: PESCA ESPORTIVA & REGULAMENTO -->
+        <section id="pesca"
+            class="mb-4 mb-md-5 menu-section rustic-card-section p-3 p-sm-4 rounded-4 shadow-sm fade-in-section"
+            data-category="pesca">
+            <div class="text-center mb-4">
+                <span class="rustic-subtitle-badge d-block mb-1">LAZER E DIVERSÃO EM FAMÍLIA</span>
+                <h2 class="title-font text-dark-green fw-bold mt-1 fs-3 fs-md-2">4. PESCA ESPORTIVA & REGULAMENTO</h2>
+                <div class="section-divider mx-auto"></div>
+            </div>
+
+            <div class="row g-3 g-md-4">
+                <!-- Informações e Espécies -->
+                <div class="col-12 col-lg-6">
+                    <div class="rustic-item-card p-3 p-sm-4 rounded-3 h-100 border-start border-4 border-success">
+                        <h4 class="fw-bold text-success mb-3 fs-5"><i
+                                class="fa-solid fa-scale-balanced me-2"></i>Consulte no Caixa</h4>
+                        <p class="text-muted small mb-2">Espécies disponíveis no lago:</p>
+
+                        <div class="row g-2 text-dark fw-semibold mb-4 small">
+                            <div class="col-6"><i class="fa-solid fa-fish text-success me-1"></i> Tilápia</div>
+                            <div class="col-6"><i class="fa-solid fa-fish text-success me-1"></i> Pacu</div>
+                            <div class="col-6"><i class="fa-solid fa-fish text-success me-1"></i> Tambaqui</div>
+                            <div class="col-6"><i class="fa-solid fa-fish text-success me-1"></i> Tucunaré</div>
+                            <div class="col-6"><i class="fa-solid fa-fish text-success me-1"></i> Pintado</div>
+                            <div class="col-6"><i class="fa-solid fa-fish text-success me-1"></i> Surubim</div>
+                            <div class="col-6"><i class="fa-solid fa-fish text-success me-1"></i> Pirarucu</div>
+                        </div>
+
+                        <h5 class="fw-bold text-success mb-2 fs-6"><i
+                                class="fa-solid fa-hand-holding-dollar me-2"></i>Serviços & Taxas</h5>
+                        <ul class="list-unstyled text-muted small mb-0">
+                            <li class="py-1 border-bottom"><i class="fa-solid fa-check text-success me-2"></i> Limpeza
+                                de Peixes e Filetagem</li>
+                            <li class="py-1 border-bottom"><i class="fa-solid fa-check text-success me-2"></i> Preparo
+                                do peixe pescado na cozinha (consulte valor por kg)</li>
+                            <li class="py-1 border-bottom"><i class="fa-solid fa-check text-success me-2"></i> Taxa de
+                                Pesca (Diária ou Meia Diária - 4h)</li>
+                            <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Taxa de Acompanhante
+                                (não pesca)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Regulamento -->
+                <div class="col-12 col-lg-6">
+                    <div
+                        class="rustic-item-card p-3 p-sm-4 rounded-3 h-100 bg-light border-start border-4 border-warning">
+                        <h4 class="fw-bold text-dark mb-3 fs-5"><i
+                                class="fa-solid fa-clipboard-list me-2 text-warning"></i>Regulamento da Pesca Esportiva
+                        </h4>
+                        <ul class="list-unstyled text-muted small mb-3 rustic-rule-list">
+                            <li class="mb-2"><i class="fa-solid fa-shield-halved text-success me-2"></i> Pesca na
+                                modalidade <strong>pesque e solte</strong>.</li>
+                            <li class="mb-2"><i class="fa-solid fa-shield-halved text-success me-2"></i> Utilize
+                                preferencialmente <strong>anzóis sem farpa</strong>.</li>
+                            <li class="mb-2"><i class="fa-solid fa-shield-halved text-success me-2"></i> Molhe as mãos
+                                antes de manusear o peixe.</li>
+                            <li class="mb-2"><i class="fa-solid fa-shield-halved text-success me-2"></i> Não segure o
+                                peixe pelas guelras.</li>
+                            <li class="mb-2"><i class="fa-solid fa-shield-halved text-success me-2"></i> Mantenha o
+                                peixe o menor tempo possível fora da água.</li>
+                            <li class="mb-2"><i class="fa-solid fa-shield-halved text-success me-2"></i> Peixes feridos
+                                gravemente deverão ser pesados e pagos.</li>
+                        </ul>
+                        <div class="alert alert-warning mb-0 small rounded-3 p-2.5">
+                            <i class="fa-solid fa-heart me-1 text-danger"></i> Ambiente 100% familiar. Boa pescaria!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BARRA FLUTUANTE DA COMANDA / CARRINHO -->
+    <div id="cartBar" class="fixed-bottom p-3 bg-dark text-white border-top border-warning shadow-lg"
+        style="display: none; z-index: 1040;">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+                <div class="position-relative">
+                    <i class="fa-solid fa-receipt fs-2 text-warning"></i>
+                    <span
+                        class="cart-badge-count badge bg-danger text-white rounded-circle position-absolute top-0 start-100 translate-middle fs-7">0</span>
+                </div>
+                <div>
+                    <span class="d-block small text-warning fw-bold">MINHA COMANDA</span>
+                    <span id="cartTotalText" class="fw-bold fs-5">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="btn btn-warning fw-bold text-dark rounded-pill px-3 px-sm-4 py-2 open-cart-btn shadow"
+                type="button">
+                Ver Comanda <i class="fa-solid fa-arrow-right ms-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL UNIVERSAL DE CONFIRMAÇÃO E ESCOLHA DO ITEM -->
+    <div class="modal fade" id="itemDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rustic-modal border-0 shadow-lg">
+                <div class="modal-header bg-dark-green text-white">
+                    <h5 class="modal-title title-font fw-bold" id="itemModalTitle">Nome do Prato</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body p-3 p-sm-4">
+                    <!-- Opções de Tamanho de Porção -->
+                    <div id="portionOptionsContainer" class="mb-3" style="display: none;">
+                        <label class="fw-bold text-dark mb-2 d-block">Selecione o Tamanho da Porção:</label>
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+                            <div class="form-check flex-fill p-3 border rounded rustic-item-card cursor-pointer">
+                                <input class="form-check-input me-2" type="radio" name="portionSizeRadio" id="radio500g"
+                                    value="500g">
+                                <label class="form-check-label w-100 cursor-pointer" for="radio500g">
+                                    <strong>Porção 500g</strong>
+                                    <div class="text-success fw-bold" id="modalPrice500">R$ 0,00</div>
+                                </label>
+                            </div>
+                            <div class="form-check flex-fill p-3 border rounded rustic-item-card cursor-pointer">
+                                <input class="form-check-input me-2" type="radio" name="portionSizeRadio" id="radio800g"
+                                    value="800g">
+                                <label class="form-check-label w-100 cursor-pointer" for="radio800g">
+                                    <strong>Porção 800g</strong>
+                                    <div class="text-success fw-bold" id="modalPrice800">R$ 0,00</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preço Único -->
+                    <div id="singlePriceContainer" class="mb-3">
+                        <span class="text-muted">Preço unitário:</span>
+                        <span class="fs-4 fw-bold text-success ms-2" id="modalSinglePrice">R$ 0,00</span>
+                    </div>
+
+                    <!-- Seletor de Quantidade Controlada com Touch Targets Maiores -->
+                    <div class="mb-3">
+                        <label class="fw-bold text-dark mb-2 d-block">Quantidade (Máximo 10 un por vez):</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <button
+                                class="btn btn-outline-secondary rounded-circle fw-bold fs-4 touch-btn d-flex align-items-center justify-content-center"
+                                id="btnDecreaseQty" type="button" aria-label="Diminuir quantidade">-</button>
+                            <span class="fs-3 fw-bold px-3 text-dark" id="modalQtyDisplay">1</span>
+                            <button
+                                class="btn btn-outline-secondary rounded-circle fw-bold fs-4 touch-btn d-flex align-items-center justify-content-center"
+                                id="btnIncreaseQty" type="button" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Observações do Prato -->
+                    <div class="mb-2">
+                        <label for="itemNotesInput" class="fw-bold text-dark mb-1">Observações / Preferências:</label>
+                        <input type="text" id="itemNotesInput" class="form-control form-control-lg fs-6"
+                            placeholder="Ex: Sem cebola, molho à parte, bem passado..." maxlength="100">
+                    </div>
+                </div>
+                <div class="modal-footer bg-light d-flex justify-content-between flex-nowrap p-3">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3"
+                        data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button"
+                        class="btn btn-success px-3 px-sm-4 py-2 fw-bold rounded-pill shadow text-nowrap"
+                        id="confirmAddToCartBtn">
+                        Adicionar • <span id="modalSubtotalText">R$ 0,00</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DA COMANDA / RESUMO DO PEDIDO -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rustic-modal">
+                <div class="modal-header bg-dark-green text-white py-3">
+                    <h5 class="modal-title fw-bold title-font fs-5"><i
+                            class="fa-solid fa-receipt me-2 text-warning"></i> Comanda de Pedidos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body p-3 p-sm-4">
+                    <!-- Lista de Itens no Pedido -->
+                    <div id="cartItemsList" class="mb-3">
+                        <p class="text-muted text-center py-3">Nenhum item adicionado ainda.</p>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <!-- Dados Adicionais Obrigatórios do Cliente -->
+                    <div class="mb-3">
+                        <label for="tableNameInput" class="form-label fw-bold small text-dark"><i
+                                class="fa-solid fa-chair me-1 text-success"></i> Nº da Mesa / Identificação <span
+                                class="text-danger fw-bold">* (Obrigatório)</span>:</label>
+                        <input type="text" id="tableNameInput" class="form-control rounded-pill py-2"
+                            placeholder="Ex: Mesa 12, Balcão 2 ou Seu Nome" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="orderNotesInput" class="form-label fw-bold small text-dark"><i
+                                class="fa-solid fa-pen me-1 text-success"></i> Observações Gerais do Pedido:</label>
+                        <textarea id="orderNotesInput" class="form-control rounded-3" rows="2"
+                            placeholder="Ex: Trazer pratos fundos, chopp trincando..."></textarea>
+                    </div>
+
+                    <div class="p-3 bg-light rounded-3 d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold fs-6 text-dark">TOTAL DO PEDIDO:</span>
+                        <span id="modalCartTotal" class="fw-bold fs-4 text-success">R$ 0,00</span>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 p-3 flex-column flex-sm-row gap-2">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3 w-100 w-sm-auto"
+                        data-bs-dismiss="modal">Continuar Vendo</button>
+                    <button type="button" id="sendOrderWspBtn"
+                        class="btn btn-success fw-bold text-white rounded-pill px-4 shadow w-100 w-sm-auto">
+                        <i class="fa-brands fa-whatsapp me-2 fs-5"></i> Enviar Pedido no WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank"
+        rel="noopener noreferrer" class="whatsapp-float shadow-lg" title="Fale conosco no WhatsApp"
+        aria-label="Contato via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="pulse-ring"></span>
+    </a>
+
+    <!-- Footer -->
+    <footer class="rustic-footer text-white text-center py-4 py-md-5">
+        <div class="container px-3">
+            <div class="mb-3">
+                <i class="fa-solid fa-fish-fins text-warning fs-2"></i>
+            </div>
+            <h4 class="title-font fw-bold mb-2 fs-4 fs-md-3">RECANTO PESCADOR</h4>
+            <p class="text-warning small fw-bold mb-3">*** PESQUE, RELAXE E SABOREIE O MELHOR! ***</p>
+            <p class="text-white-50 small mb-2"><i class="fa-solid fa-location-dot me-1 text-warning"></i> Atendimento
+                no local e pedidos via WhatsApp</p>
+            <p class="text-white-50 small mb-0">&copy; 2026 Recanto Pescador. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CARREGAMENTO DE TODOS OS ARQUIVOS JAVASCRIPT NA ORDEM CORRETA -->
+    <script src="js/app.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

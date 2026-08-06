@@ -1,0 +1,331 @@
+/* ====================================================
+   CARDÁPIO RECANTO PESCADOR - ESTILO RÚSTICO E ELEGANTE
+   ==================================================== */
+
+:root {
+  --dark-green: #1b4332;
+  --medium-green: #2d6a4f;
+  --light-green: #40916c;
+  --rustic-bg: #f5f2eb;
+  --card-bg: #ffffff;
+  --accent-gold: #d4af37;
+  --accent-gold-dark: #b8860b;
+  --wood-brown: #4a3728;
+  --text-main: #232b28;
+  --text-muted: #5c6762;
+  --shadow-soft: 0 8px 24px rgba(27, 67, 50, 0.08);
+  --shadow-hover: 0 12px 30px rgba(212, 175, 55, 0.2);
+}
+
+/* --- ESTILOS GERAIS DA PÁGINA --- */
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body.rustic-body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--rustic-bg);
+  color: var(--text-main);
+  padding-top: 76px;
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.title-font {
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.5px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Touch Button de tamanho ideal para dedos no celular (Apple/Google Standards) */
+.touch-btn {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+/* --- NAVBAR TOPO --- */
+.rustic-navbar {
+  background-color: rgba(27, 67, 50, 0.96) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--accent-gold);
+  transition: all 0.3s ease;
+}
+
+.bg-dark-green {
+  background-color: var(--dark-green) !important;
+}
+
+.text-dark-green {
+  color: var(--dark-green) !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9) !important;
+  transition:
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-gold) !important;
+  transform: translateY(-1px);
+}
+
+.nav-wsp-btn {
+  background-color: var(--accent-gold);
+  color: #111 !important;
+  transition: all 0.3s ease;
+}
+
+.nav-wsp-btn:hover {
+  background-color: #e5be38;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4) !important;
+}
+
+/* --- HERO BANNER --- */
+.rustic-hero {
+  min-height: 480px;
+  background:
+    linear-gradient(rgba(27, 67, 50, 0.88), rgba(45, 106, 79, 0.92)),
+    url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80")
+      center/cover no-repeat;
+  border-bottom: 5px solid var(--accent-gold);
+}
+
+.rustic-badge {
+  background-color: var(--accent-gold);
+  color: #111;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 6px 20px;
+  border-radius: 50px;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hero-desc {
+  max-width: 680px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* --- BARRA DE BUSCA E FILTROS STICKY --- */
+.rustic-search-bar {
+  background-color: #ebe5d8;
+  border-bottom: 1px solid #dbd3c3;
+  top: 76px;
+  z-index: 1020;
+}
+
+.input-group input#searchInput:focus {
+  box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.35) !important;
+}
+
+.filter-btn {
+  background-color: #ffffff;
+  border: 1px solid #d4cbba;
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--dark-green);
+  border-color: var(--dark-green);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(27, 67, 50, 0.25);
+}
+
+/* --- SEÇÕES E CARDS --- */
+.rustic-card-section {
+  background-color: var(--card-bg);
+  border: 1px solid #e7dfce;
+  box-shadow: var(--shadow-soft);
+  border-radius: 1.25rem !important;
+}
+
+.rustic-subtitle-badge {
+  color: var(--medium-green);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-divider {
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-gold),
+    var(--accent-gold-dark)
+  );
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+/* --- CARDS DOS ITENS DO CARDÁPIO --- */
+.rustic-item-card {
+  background-color: #faf8f4;
+  border: 1px solid #ebe3d3;
+  border-radius: 1rem !important;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.rustic-item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-gold);
+  background-color: #ffffff;
+}
+
+/* Item em destaque (Novidades) */
+.highlight-card {
+  background-color: #fffdf5;
+  border: 1px solid #f3e5b8 !important;
+}
+
+/* DESTAQUE VISUAL PARA ITEM ADICIONADO À COMANDA */
+.rustic-item-card.item-in-cart {
+  border: 2px solid var(--medium-green) !important;
+  background-color: #f0f7f4 !important;
+  box-shadow: 0 4px 14px rgba(45, 106, 79, 0.15);
+}
+
+.selected-badge {
+  background-color: var(--medium-green);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  margin-top: 4px;
+}
+
+/* --- BANNER CHOPP --- */
+.chopp-banner {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  border-left: 6px solid var(--accent-gold) !important;
+  box-shadow: 0 10px 25px rgba(27, 67, 50, 0.2) !important;
+}
+
+/* --- BOTÃO FLUTUANTE WHATSAPP --- */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 24px;
+  right: 24px;
+  background-color: #25d366;
+  color: #fff;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 32px;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.5);
+}
+
+/* --- MODAIS (UNIVERSAL E COMANDA) --- */
+.rustic-modal {
+  border-radius: 1.25rem !important;
+  overflow: hidden;
+}
+
+.rustic-modal .modal-header {
+  border-bottom: 2px solid var(--accent-gold);
+}
+
+.form-check-input:checked {
+  background-color: var(--medium-green);
+  border-color: var(--medium-green);
+}
+
+/* --- BARRA FLUTUANTE DA COMANDA --- */
+#cartBar {
+  border-top-left-radius: 1.25rem;
+  border-top-right-radius: 1.25rem;
+  box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.3) !important;
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.cart-badge-count {
+  min-width: 22px;
+  height: 22px;
+  line-height: 22px;
+  padding: 0;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- TAGS DE PREÇO E BOTÕES --- */
+.price-tag {
+  font-size: 0.85rem !important;
+  padding: 6px 12px !important;
+  border-radius: 50px !important;
+  border: 1px solid var(--accent-gold);
+  white-space: nowrap;
+}
+
+.add-to-cart-btn {
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.add-to-cart-btn:active {
+  transform: scale(0.97);
+}
+
+/* --- FOOTER --- */
+.rustic-footer {
+  background-color: #11261d;
+  border-top: 4px solid var(--accent-gold);
+}
+
+/* --- SCROLLBAR CUSTOMIZADA --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ede4;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--medium-green);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-green);
+}
