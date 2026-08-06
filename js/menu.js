@@ -1,13 +1,14 @@
 /* ====================================================
-   RECANTO PESCADOR - MENU.JS (Comanda e Modais)
+   RECANTO PESCADOR - MENU.JS (Comanda, Modais & Storage)
    ==================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
-  let cart = [];
+  // Carrega o carrinho salvo no LocalStorage
+  let cart = StorageManager.getCart();
   let currentModalItemData = null;
   let currentModalQty = 1;
 
-  // Elementos do Modal
+  // Elementos do Modal de Item
   const itemModalTitle = document.getElementById("itemModalTitle");
   const portionOptionsContainer = document.getElementById(
     "portionOptionsContainer",
@@ -18,37 +19,69 @@ document.addEventListener("DOMContentLoaded", function () {
   const btnIncreaseQty = document.getElementById("btnIncreaseQty");
   const confirmAddToCartBtn = document.getElementById("confirmAddToCartBtn");
 
-  // Elementos da Comanda
+  // Elementos da Comanda / Carrinho
   const cartBar = document.getElementById("cartBar");
   const modalCartTotal = document.getElementById("modalCartTotal");
   const cartItemsList = document.getElementById("cartItemsList");
-  const cartBadgeCounts = document.querySelectorAll(".cart-badge-count");
   const tableNameInput = document.getElementById("tableNameInput");
   const orderNotesInput = document.getElementById("orderNotesInput");
   const sendOrderWspBtn = document.getElementById("sendOrderWspBtn");
+  const clearCartBtn = document.getElementById("clearCartBtn");
   const menuItems = document.querySelectorAll(".menu-item");
 
   /* ----------------------------------------------------
-     1. ESCUTADOR GLOBAL DE CLIQUES (DELEGAÇÃO DE EVENTOS)
+     1. INICIALIZAÇÃO E RESTAURAÇÃO DO LOCAL STORAGE
+  ---------------------------------------------------- */
+  function initSavedData() {
+    // Restaura informações da Mesa e Observações salvas
+    const savedInfo = StorageManager.getUserInfo();
+    if (tableNameInput && savedInfo.table) {
+      tableNameInput.value = savedInfo.table;
+    }
+    if (orderNotesInput && savedInfo.orderNotes) {
+      orderNotesInput.value = savedInfo.orderNotes;
+    }
+
+    // Atualiza a interface com o carrinho persistido
+    updateCartUI();
+  }
+
+  // Persistir Mesa e Observações conforme o cliente digita no celular
+  if (tableNameInput) {
+    tableNameInput.addEventListener("input", function () {
+      StorageManager.saveUserInfo({ table: this.value.trim() });
+    });
+  }
+
+  if (orderNotesInput) {
+    orderNotesInput.addEventListener("input", function () {
+      StorageManager.saveUserInfo({ orderNotes: this.value.trim() });
+    });
+  }
+
+  /* ----------------------------------------------------
+     2. ESCUTADOR GLOBAL DE CLIQUES
   ---------------------------------------------------- */
   document.addEventListener("click", function (e) {
+    // Abrir Modal de Adição
     const addBtn = e.target.closest(".add-to-cart-btn, .order-item-btn");
     if (addBtn) {
       e.preventDefault();
-
       const type = addBtn.getAttribute("data-type") || "single";
       const name =
         addBtn.getAttribute("data-name") ||
         addBtn.getAttribute("data-item") ||
         "Prato";
-      const cardId = addBtn.closest(".menu-item")
-        ? addBtn.closest(".menu-item").getAttribute("id")
+      const card = addBtn.closest(".menu-item");
+      const cardId = card
+        ? card.getAttribute("id") || card.getAttribute("data-id")
         : null;
 
       openItemModal({ cardId, type, name });
       return;
     }
 
+    // Abrir Modal da Comanda
     const cartBtn = e.target.closest(".open-cart-btn");
     if (cartBtn) {
       e.preventDefault();
@@ -62,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   /* ----------------------------------------------------
-     2. ABERTURA E CONFIGURAÇÃO DO MODAL
+     3. GERENCIAMENTO DO MODAL DE ITEM
   ---------------------------------------------------- */
   function openItemModal(data) {
     currentModalItemData = data;
@@ -78,7 +111,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (data.type === "portion") {
       if (portionOptionsContainer)
         portionOptionsContainer.style.display = "block";
-
       const r500 = document.getElementById("radio500g");
       if (r500) r500.checked = true;
     } else {
@@ -111,15 +143,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* ----------------------------------------------------
-     3. CONFIRMAÇÃO E ADIÇÃO
-  ---------------------------------------------------- */
   if (confirmAddToCartBtn) {
     confirmAddToCartBtn.addEventListener("click", function () {
       if (!currentModalItemData) return;
 
       let finalName = currentModalItemData.name;
-
       if (currentModalItemData.type === "portion") {
         const selectedRadio = document.querySelector(
           'input[name="portionSizeRadio"]:checked',
@@ -129,7 +157,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       const notes = itemNotesInput ? itemNotesInput.value.trim() : "";
-
       addToCart(finalName, currentModalQty, notes, currentModalItemData.cardId);
 
       const itemModalElem = document.getElementById("itemDetailModal");
@@ -148,9 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (existingIndex > -1) {
       if (cart[existingIndex].qty + qty > maxQty) {
-        alert(
-          `Você já possui este item na comanda. O limite máximo é de ${maxQty} unidades.`,
-        );
+        alert(`Você já possui este item na comanda. Limite: ${maxQty} un.`);
         return;
       }
       cart[existingIndex].qty += qty;
@@ -158,25 +183,22 @@ document.addEventListener("DOMContentLoaded", function () {
       cart.push({ name, qty, notes, cardId });
     }
 
+    // Salva automaticamente no LocalStorage
+    StorageManager.saveCart(cart);
     updateCartUI();
   }
 
   /* ----------------------------------------------------
-     4. ATUALIZAR INTERFACE E BADGES
+     4. ATUALIZAR INTERFACE E INDICADORES VISUAIS
   ---------------------------------------------------- */
   function updateCartUI() {
     const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-
-    cartBadgeCounts.forEach((b) => (b.textContent = totalItems));
-
-    if (cartBar) {
-      cartBar.style.display = totalItems > 0 ? "block" : "none";
-    }
 
     if (modalCartTotal) {
       modalCartTotal.textContent = `${totalItems} item(ns)`;
     }
 
+    StorageManager.updateCartBadgeUI();
     renderCartList();
     updateMenuVisualIndicators();
   }
@@ -184,6 +206,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function updateMenuVisualIndicators() {
     menuItems.forEach((card) => {
       const cardName = card.getAttribute("data-name");
+      if (!cardName) return;
+
       const inCartItems = cart.filter((i) => i.name.includes(cardName));
       const totalQtyCard = inCartItems.reduce((sum, i) => sum + i.qty, 0);
 
@@ -206,15 +230,15 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* ----------------------------------------------------
-     5. RENDERIZAR COMANDA
+     5. RENDERIZAR E EDITAR ITENS DA COMANDA
   ---------------------------------------------------- */
   function renderCartList() {
     if (!cartItemsList) return;
 
     if (cart.length === 0) {
       cartItemsList.innerHTML = `<div class="text-center py-4 text-muted">
-        <i class="fa-solid fa-cart-flatbed fs-1 d-block mb-2 text-secondary"></i>
-        Sua comanda está vazia. Adicione itens do cardápio!
+        <i class="fa-solid fa-utensils fs-1 d-block mb-2 text-secondary"></i>
+        Sua comanda está vazia.<br><small>Adicione pratos ou bebidas do cardápio!</small>
       </div>`;
       return;
     }
@@ -223,14 +247,14 @@ document.addEventListener("DOMContentLoaded", function () {
     cart.forEach((item, index) => {
       html += `
         <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3">
-            <div style="max-width: 70%;">
+            <div style="max-width: 68%;">
                 <strong class="d-block text-dark fs-6">${item.name}</strong>
                 ${item.notes ? `<small class="d-block text-danger">Obs: ${item.notes}</small>` : ""}
             </div>
             <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-sm btn-outline-danger rounded-circle px-2 py-0 remove-one-btn" data-index="${index}">-</button>
+                <button class="btn btn-sm btn-outline-danger btn-press rounded-circle px-2 py-0 remove-one-btn" data-index="${index}">-</button>
                 <span class="fw-bold px-1">${item.qty}</span>
-                <button class="btn btn-sm btn-outline-success rounded-circle px-2 py-0 add-one-btn" data-index="${index}">+</button>
+                <button class="btn btn-sm btn-outline-success btn-press rounded-circle px-2 py-0 add-one-btn" data-index="${index}">+</button>
             </div>
         </li>
       `;
@@ -245,9 +269,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const idx = parseInt(this.getAttribute("data-index"));
         if (cart[idx].qty < maxQty) {
           cart[idx].qty += 1;
+          StorageManager.saveCart(cart);
           updateCartUI();
         } else {
-          alert(`Limite de ${maxQty} unidades por item.`);
+          alert(`Limite máximo de ${maxQty} unidades.`);
         }
       });
     });
@@ -257,13 +282,26 @@ document.addEventListener("DOMContentLoaded", function () {
         const idx = parseInt(this.getAttribute("data-index"));
         cart[idx].qty -= 1;
         if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        StorageManager.saveCart(cart);
         updateCartUI();
       });
     });
   }
 
+  // Limpar Comanda inteira
+  if (clearCartBtn) {
+    clearCartBtn.addEventListener("click", function () {
+      if (cart.length === 0) return;
+      if (confirm("Deseja realmente esvaziar sua comanda?")) {
+        cart = [];
+        StorageManager.clearCart();
+        updateCartUI();
+      }
+    });
+  }
+
   /* ----------------------------------------------------
-     6. ENVIAR PARA O WHATSAPP
+     6. ENVIAR PEDIDO DIRETO PARA O WHATSAPP
   ---------------------------------------------------- */
   if (sendOrderWspBtn) {
     sendOrderWspBtn.addEventListener("click", function () {
@@ -275,11 +313,16 @@ document.addEventListener("DOMContentLoaded", function () {
       const table = tableNameInput ? tableNameInput.value.trim() : "";
       if (!table) {
         alert(
-          "⚠️ Por favor, informe o NÚMERO DA MESA ou NOME DO CLIENTE para identificação do pedido!",
+          "⚠️ Informe o NÚMERO DA MESA ou SEU NOME para enviarmos o pedido!",
         );
         if (tableNameInput) tableNameInput.focus();
         return;
       }
+
+      const generalNotes = orderNotesInput ? orderNotesInput.value.trim() : "";
+
+      // Salva informações do cliente no LocalStorage
+      StorageManager.saveUserInfo({ table, orderNotes: generalNotes });
 
       let msg = `*🐟 NOVO PEDIDO - RECANTO PESCADOR*\n\n`;
       msg += `📍 *Mesa / Identificação:* ${table}\n`;
@@ -291,11 +334,11 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       msg += `------------------------------------\n`;
+      if (generalNotes) msg += `📝 *Observações Gerais:* ${generalNotes}\n\n`;
+      msg += `Favor confirmar o recebimento do pedido. Obrigado!`;
 
-      const notes = orderNotesInput ? orderNotesInput.value.trim() : "";
-      if (notes) msg += `📝 *Observações Gerais:* ${notes}\n\n`;
-
-      msg += `Favor confirmar o recebimento e tempo de preparo. Obrigado!`;
+      // Salva histórico local do último pedido enviado
+      StorageManager.saveLastOrder({ table, items: cart, notes: generalNotes });
 
       const wspNum = window.WHATSAPP_NUMBER || "553484012368";
       const url = `https://wa.me/${wspNum}?text=${encodeURIComponent(msg)}`;
@@ -303,5 +346,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  console.log("🟢 Recanto Pescador: menu.js carregado com sucesso!");
+  // Executa restauração ao iniciar
+  initSavedData();
+  console.log("🟢 Recanto Pescador: menu.js sincronizado com LocalStorage!");
 });

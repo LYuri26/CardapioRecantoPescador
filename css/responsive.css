@@ -1,72 +1,91 @@
+/* ====================================================
+   RECANTO PESCADOR - RESPONSIVIDADE & MOBILE-FIRST
+   ==================================================== */
+
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 @media (max-width: 991.98px) {
   body.rustic-body {
-    padding-top: 68px;
+    padding-top: 66px;
   }
 
   .rustic-search-bar {
-    top: 68px;
+    top: 66px;
   }
 
   .rustic-hero {
-    min-height: 450px;
-    padding-top: 2.5rem;
-    padding-bottom: 2.5rem;
+    min-height: 360px;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 
   .rustic-hero h1 {
-    font-size: 2.4rem;
+    font-size: 2.2rem;
   }
 }
 
 @media (max-width: 767.98px) {
+  /* Scroll de Filtros Suave */
   .filter-scroll {
+    display: flex;
+    overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
+    scrollbar-width: none;
+    padding-bottom: 4px;
   }
 
   .filter-scroll::-webkit-scrollbar {
-    display: none; /* Chrome, Safari e Opera */
+    display: none;
   }
 
   .rustic-hero h1 {
-    font-size: 2rem;
-  }
-
-  .rustic-hero .lead {
-    font-size: 0.92rem;
+    font-size: 1.85rem;
   }
 
   .whatsapp-float {
-    width: 56px;
-    height: 56px;
-    font-size: 29px;
-    bottom: 22px;
-    right: 22px;
+    width: 52px;
+    height: 52px;
+    font-size: 28px;
+    bottom: calc(85px + var(--safe-bottom));
+    right: 16px;
   }
 
-  .rustic-card-section {
-    padding: 1.25rem !important;
-    border-radius: 1rem !important;
+  #cartBar {
+    padding-bottom: calc(0.85rem + var(--safe-bottom)) !important;
+  }
+
+  .rustic-footer {
+    padding-bottom: calc(140px + var(--safe-bottom)) !important;
   }
 }
 
 @media (max-width: 575.98px) {
-  .rustic-hero h1 {
-    font-size: 1.75rem;
-  }
-
-  .rustic-badge {
-    font-size: 0.72rem;
-    padding: 5px 14px;
-  }
-
-  .order-item-btn {
-    font-size: 0.88rem;
-    padding: 0.5rem 1rem;
+  .rustic-card-section {
+    padding: 1.1rem !important;
+    border-radius: 1rem !important;
   }
 
   .rustic-item-card {
     padding: 0.9rem !important;
+  }
+
+  /* Modal Bottom Sheet para Telas Menores */
+  .modal-dialog-mobile-bottom {
+    margin: 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 100%;
+  }
+
+  .modal-dialog-mobile-bottom .modal-content {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-top-left-radius: 1.25rem !important;
+    border-top-right-radius: 1.25rem !important;
   }
 }
